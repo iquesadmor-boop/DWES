@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="Actividad334.php" method="post">
+      <label>Producto 1</label> <input name="nombre[]" type="text" />
+      <label>Cantidad</label> <input name="cantidad[]" type="number" min="1" />
+      <label>Precio</label>
+      <input name="precio[]" type="number" step="0.01" /><br /><br/>
+
+      <label>Producto 2</label> <input name="nombre[]" type="text" />
+      <label>Cantidad</label> <input name="cantidad[]" type="number" min="1" />
+      <label>Precio</label>
+      <input name="precio[]" type="number" step="0.01" /><br /><br />
+
+      <label>Producto 3</label> <input name="nombre[]" type="text" />
+      <label>Cantidad</label> <input name="cantidad[]" type="number" min="1" />
+      <label>Precio</label>
+      <input name="precio[]" type="number" step="0.01" /><br /><br />
+
+      <label for="enviar">Enviar</label><input type="submit" name="enviar" />
+    </form>
+  </body>
+</html>
