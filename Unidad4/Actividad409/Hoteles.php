@@ -29,8 +29,12 @@ class HabitacionIndividual extends Habitacion{
     }
 
     
-    function calcularPrecio(int $noches){
+    public function calcularPrecio(int $noches){
         return $noches * $this->precioNoche;
+    }
+
+    public function describir(){
+        return parent::describir() . "a" ;
     }
 
 }
@@ -47,7 +51,7 @@ class HabitacionDoble extends Habitacion{
 
     function calcularPrecio(int $noches){
         if ($this->desayuno === true){
-            return $noches * $this->precioNoche + 12;
+            return $noches * $this->precioNoche + 12 * $noches;
         } else {
             return $noches * $this->precioNoche;
         }
@@ -71,7 +75,7 @@ class Suite extends HabitacionDoble{
         if($this->jacuzzi){
             $pr = parent::calcularPrecio($noches);
             $pr = $pr * 1.5;
-            $pr = 25 * $noches;
+            $pr = $pr + 25 * $noches;
             return $pr;
         } else {
             $pr = parent::calcularPrecio($noches);
@@ -109,8 +113,8 @@ class Reserva{
         return $noches;
     }
 
-    public function importe(int $noches){
-        return $this->habitacion->calcularPrecio($noches);
+    public function importe(){
+        return $this->habitacion->calcularPrecio($this->noches());
     }
 
     public function solapaCon(DateTimeImmutable $entrada, DateTimeImmutable $salida){
@@ -140,14 +144,19 @@ class Hotel{
         for ($i=0; $i < count($this->habitaciones); $i++) { 
             if ($this->habitaciones[$i]->getNumero == $numH){
                 $h = $this->habitaciones[$i];
+                break;
+            } else{
+                throw new Exception("La habitacion introducida no existe.");
             }
         }
 
         for ($i=0; $i < count($this->reservas); $i++) { 
             if (!$this->reservas[$i]->solapaCon($entrada, $salida)){
                 if($this->reservas[$i]->getHabitacion() === $h){
-                    new Reserva($cliente,$h, $entrada, $salida);
+                    $reservas [] = new Reserva($cliente,$h, $entrada, $salida);
                 }
+            }else{
+                throw new Exception("No se puede crear la reserva porque solapa.");
             }
         }
         
@@ -156,7 +165,7 @@ class Hotel{
     public function ingresosPrevistos(){
         for ($i=0; $i < count($this->reservas); $i++) { 
             $noches = $this->reservas[$i]->noches();
-            $this->reservas[$i]->getHabitacion()->calcularPrecio($noches);
+            return $this->reservas[$i]->getHabitacion()->calcularPrecio($noches);
         }
 
     }
@@ -173,9 +182,6 @@ class Hotel{
         print($rClie);
         
     }
-
-
-
 }
 
 
