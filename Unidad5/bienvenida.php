@@ -1,20 +1,30 @@
 <?php
 
-if(isset($_COOKIE["visitante"])){ //Comprobamos que la cookie existe
-    echo "Bienvenido de nuevo " . htmlspecialchars($_COOKIE["visitante"]); //Cogemos el valor de la cookie
+ 
+if (isset($_POST['olvidar'])) {
+    setcookie('visitante', '', time() - 3600, '/');
+    header('Location: bienvenida.php'); 
+    exit; //Si no hago el exist sigue para abajo.
+}
+
+if (isset($_POST['nombre'])) {
+    $nombre = trim($_POST['nombre']);
+    
+    if ($nombre !== '') {
+        $caduca = time() + 7 * 24 * 3600;  
+        setcookie('visitante', $nombre, $caduca, '/');
+        header('Location: bienvenida.php'); 
+        exit;
+    }
+}
+
+if (isset($_COOKIE['visitante'])) {
+    $visitante = $_COOKIE['visitante'];
+    echo "<h1>Visitante: {$visitante}</h1>";
 } else {
-    if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["nombre"])) {
-    $nombre = $_POST["nombre"];
-
-    setcookie("visitante", $nombre, [
-        'expires' => time() + 60 * 60 * 24 * 7,
-        'path' => '/'
-    ]);
-
-    header('Location: bienvenida.php', true,303);
-    exit; //Para que el servidor no haste recursos con el resto de la pagina porque nos va a sacar de ahi.
+    include '5.2cookies.html';
 }
-}
+
 
 
 ?>
