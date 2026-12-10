@@ -2,8 +2,7 @@
     try {
         require __DIR__ . '/../Ejercicio601/Ejercicio601.php';
 
-        // $categoria = trim($_GET["cat"]) ?? "";
-        $categoria = "Periféricos";
+        $categoria = trim($_GET["cat"]) ?? ""; 
 
         $smtp = $pdo->prepare("SELECT nombre, precio, stock FROM productos
             WHERE categoria = ?");
